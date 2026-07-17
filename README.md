@@ -173,11 +173,11 @@ And here's the result:
 
 The "Log" tab:
 
-![Logs Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/logs_tab.png)
+![Logs Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/logs.png)
 
 The "Shell" tab:
 
-![Shell Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/shell_tab.png)
+![Shell Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/shell.png)
 
 Note that `split_direction` refers to the orientation of the gap between child panes. In other words, if you want the child panes within a container pane/tab to be arranged horizontally, you would set `split_direction` to `vertical` on the container.
 
