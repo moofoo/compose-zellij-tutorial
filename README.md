@@ -1,8 +1,8 @@
-Using Zellij for a better docker compose experience
+# Using Zellij for a better docker compose experience
 
 In [a previous tutorial](https://dev.to/moofoo/docker-basics-using-tmux-and-tmuxinator-for-a-better-docker-compose-experience-43ma), I described how to use TMUX and tmuxinator to create basic configurable TUIs for docker compose projects which display service logs and open shell sessions in separate windows/panes, as an alternative to the standard concantenated compose service log output. One drawback of using TMUX for this is that it isn't particularly user friendly without messing with the TMUX configuration, even with tmuxinator helping to configure the layout.
 
-This tutorial will show how to achieve a similar result (multiplexing `docker compose up` log output, container shell sessions, and whatever else) using [Zellij](https://zellij.dev/). Zellij is a "Batteries Included" terminal multiplexer like TMUX which is both easy to configure and provides a much better user experience out-of-the-box.
+This tutorial will show how to achieve a similar result (multiplexing `docker compose up` service logs, container shell sessions, and whatever else) using [Zellij](https://zellij.dev/). Zellij is a "Batteries Included" terminal multiplexer like TMUX which is both easy to configure and provides a much better user experience out-of-the-box.
 
 
 ### Article Index
@@ -16,7 +16,7 @@ This tutorial will show how to achieve a similar result (multiplexing `docker co
 
 - [Install Zellij](https://zellij.dev/documentation/installation.html). I used homebrew: `brew install zellij`
 
-- Clone the tutorail repo with `git clone https://github.com/moofoo/compose-zellij-tutorial.git && cd compose-zellij-tutorial`
+- Clone the tutorial repo and open it with `git clone https://github.com/moofoo/compose-zellij-tutorial.git && cd compose-zellij-tutorial`
 
 `compose-zellij-tutorial` should have the following files/directories:
 
@@ -34,7 +34,7 @@ This tutorial will show how to achieve a similar result (multiplexing `docker co
 |- up.sh
 ```
 
-The Docker Compose project in the tutorial repo has four services.
+The Docker Compose project in the tutorial repo has four services (the [docker-compose.yml](https://github.com/moofoo/compose-zellij-tutorial/blob/main/docker-compose.yml))
 
 - "web" runs a Vite dev server on http://localhost:5173
 - "api" runs a NestJS dev server on http://localhost:3000
@@ -57,7 +57,7 @@ The Zellij session layout has two tabs, each with four panes
 
 ## <u>Starting the Docker Compose Zellij Session</u> <a name="starting"></a>
 
-Here's the contents of the script `up.sh`, which starts docker compose and the zellij session. You can go ahead and run with `bash up.sh`, if you like:
+Here's the contents of the script [up.sh](https://github.com/moofoo/compose-zellij-tutorial/blob/main/up.sh), which starts docker compose and the zellij session. You can go ahead and run with `bash up.sh`, if you like:
 
 ```bash
 #!/bin/bash
@@ -78,7 +78,7 @@ Simple enough.
 
 Zellij uses [KDL](https://kdl.dev/) for configuration.
 
-Here's the contents of `zellij.kdl`:
+Here's the contents of [zellij.kdl](https://github.com/moofoo/compose-zellij-tutorial/blob/main/zellij.kdl):
 
 ```rust
 /*
@@ -173,7 +173,11 @@ And here's the result:
 
 The "Log" tab:
 
+![Logs Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/logs_tab.png)
+
 The "Shell" tab:
+
+![Shell Tab](https://raw.githubusercontent.com/moofoo/compose-zellij-tutorial/refs/heads/main/media/shell_tab.png)
 
 Note that `split_direction` refers to the orientation of the gap between child panes. In other words, if you want the child panes within a container pane/tab to be arranged horizontally, you would set `split_direction` to `vertical` on the container.
 
