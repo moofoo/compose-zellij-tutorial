@@ -1,0 +1,86 @@
+/*
+    The following three settings ensure only a single Zellij session is created for the docker compose project
+    and that it won't stick around after exiting (normally or abnormally).
+*/
+session_name "compose-zellij-tutorial"
+session_serialization false
+on_force_close "quit"
+
+layout {
+    /*
+        This defines the default layout for the two tabs in the layout ('Log' and 'Shell'), as well as any tabs created during the Zellij session.
+
+        Top-down it shows the tab bar, the currently active tab content with 'children' (the panes), and lastly the (extremely helpful) Zellij status bar.
+    */
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:compact-bar"
+        }
+
+        children
+
+        pane size=1 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+
+    // Log tab
+    tab name="Log" split_direction="horizontal" {
+        pane split_direction="vertical" {
+
+            // Web pane: docker compose logs --since=1s -f web
+            pane name="Web" command="docker" {
+                args "compose" "logs" "--since=1s" "-f" "web"
+            }
+
+            // API pane: docker compose logs --since=1s -f api
+            pane name="API" command="docker" {
+                args "compose" "logs" "--since=1s" "-f" "api"
+            }
+
+        }
+
+        pane split_direction="vertical" {
+
+            // DB pane: docker compose logs --since=1s -f db
+            pane name="DB" command="docker" {
+                args "compose" "logs" "--since=1s" "-f" "db"
+            }
+
+            // Redis pane: docker compose logs --since=1s -f redis
+            pane name="Redis" command="docker" {
+                    args "compose" "logs" "--since=1s" "-f" "redis"
+            }
+        }
+    }
+
+    //Shell tab
+    tab name="Shell" split_direction="horizontal" {
+        pane split_direction="vertical" {
+
+            // Web pane: docker compose exec -w /usr/src/app web sh
+            pane name="Web" command="docker" {
+                args "compose" "exec" "-w" "/usr/src/app" "web" "sh"
+            }
+
+            // API pane: docker compose exec -w /usr/src/app api sh
+            pane name="API" command="docker" {
+                args "compose" "exec" "-w" "/usr/src/app" "api" "sh"
+            }
+        }
+
+        pane split_direction="vertical" {
+
+            // PSQL pane: docker compose exec db psql -U postgres -d tutorial_db
+            pane name="PSQL" command="docker" {
+                args "compose" "exec" "db" "psql" "-U" "postgres" "-d" "tutorial_db"
+            }
+
+            // NestJS Repl pane: docker compose exec -w /usr/src/app api npm run repl
+            pane name="NestJS Repl" command="docker" {
+                args "compose" "exec" "-w" "/usr/src/app" "api" "npm" "run" "repl"
+            }
+        }
+    }
+}
